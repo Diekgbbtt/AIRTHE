@@ -21,7 +21,7 @@ The live root carries four top-level branches (operator topology ruling, 2026-10
 A branch is a namespace, never a skill, so no branch root carries a `SKILL.md`.
 
 - `web-vulnerability-testing/` holds the well-formed suite: a class or technique-family parent at level 1 and its variants at level 2 (165 skills across 41 groups: 38 classes - 28 decomposing class parents, 9 new standalone classes, and the standalone `graphql` - the R7 cross-cutting group `two-principal-authz`, never counted among the classes, and the `defence-bypass` and `proxy-techniques` families).
-  The stream that produced it is W0-W7; its records live in `skills-unspurious/`.
+  The stream that produced it is W0-W7; its records are archived in `skills-unspurious/` on `feat/skills-system`, the source branch holding the skills manipulation archive.
 - `internal/` holds the six product skills the agents load directly: the two tool wrappers under `internal/tools/` (`lightrag-query`, `steel-browser`) and the four single-agent specialisations (`authorization-pyramid`, `webapp-clientside-semantic-model`, `webpage-analysis`, `webpage-profile`).
   The 33 tool, technology, and Windows corpus skills that the #232 copy brought into the live root were stale copy artifacts and were removed by the same ruling.
 - `meta/` holds the meta family, whose path-shaped names are part of the loader contract.
@@ -111,7 +111,7 @@ The roster is a bounded set in the same sense as a role's tool surface: only the
 
 ## The web-vulnerability-testing suite
 
-The suite produced by the W0-W7 stream now lives at this live root; `skills-unspurious/` keeps its records only.
+The suite produced by the W0-W7 stream now lives at this live root; its `skills-unspurious/` records are archived on `feat/skills-system`.
 
 **Authorities.** `docs/design/skills-variant-boundary.md` is the variant boundary (how a class decomposes, the decision procedure, the explicit non-discriminators).
 `docs/design/skills-ontology.md` is the ontology and section contract (the two layers, the canonical layout, the entity-to-section mapping).
@@ -127,7 +127,7 @@ The loader name of a skill is its flat leaf sub-directory (R3); its frontmatter 
 **What is there.** 165 skills across 41 groups: 38 classes (28 decomposing class parents, 9 new standalone classes, and the standalone `graphql`), the R7 cross-cutting group `two-principal-authz` (never counted among the classes), and the `defence-bypass` and `proxy-techniques` families.
 Each of the 30 groups carrying a `## Variants` set - the 28 decomposing class parents and the two family parents - lists a line set equal to its own leaves (R9); `graphql` stands as one skill with no `## Variants` (R10).
 The families carry 16 variant leaves between them (`defence-bypass` 7, `proxy-techniques` 9).
-The suite map in `docs/design/skills-taxonomy.md` is the authoritative placement; the counts and the enrichment record are in `skills-unspurious/INVENTORY.md`, `skills-unspurious/DECOMPOSITION-REPORT.md`, and `skills-unspurious/SCREAMING-REPORT.md`.
+The suite map in `docs/design/skills-taxonomy.md` is the authoritative placement; the counts and the enrichment record are archived on `feat/skills-system` in `skills-unspurious/INVENTORY.md`, `skills-unspurious/DECOMPOSITION-REPORT.md`, and `skills-unspurious/SCREAMING-REPORT.md`.
 
 **Conventions.** No em dashes; plain dashes.
 In authored Markdown, one full sentence per line.
@@ -135,9 +135,9 @@ Skills stay abstract: no concrete product, version, endpoint, host, parameter, o
 Duplicated content becomes a cross-reference, never a copy.
 Skills must not specify identified vulnerabilities.
 
-**Checks and records.** The suite-scoped machine checks live in `skills-unspurious/_completion/verify.sh` and target the 41 group directories under this root (the layout scan, R9/R10, the family prefix rule, the extended-reading pointer, the frontmatter name==directory sweep, and the em-dash scan).
+**Checks and records.** The suite-scoped machine checks are archived on `feat/skills-system` in `skills-unspurious/_completion/verify.sh` and target the 41 group directories under this root (the layout scan, R9/R10, the family prefix rule, the extended-reading pointer, the frontmatter name==directory sweep, and the em-dash scan).
 The script does not scan the non-suite live-root skills, which keep their old layouts.
-The stream records (`_analysis/`, `_authoring/`, `_migration/`, `INVENTORY.md`, `DECOMPOSITION-REPORT.md`, `SCREAMING-REPORT.md`) and the script stay in `skills-unspurious/`.
+The stream records (`_analysis/`, `_authoring/`, `_migration/`, `INVENTORY.md`, `DECOMPOSITION-REPORT.md`, `SCREAMING-REPORT.md`) and the script stay archived in `skills-unspurious/` on `feat/skills-system`.
 
 ## Data section
 
