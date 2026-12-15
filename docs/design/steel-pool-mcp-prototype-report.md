@@ -1,7 +1,9 @@
 # Steel pool MCP prototype: design revision and results
 
 Date: 2026-11-05.
-Status: prototype report, not production approval.
+Status: historical prototype report, not production approval.
+The `prototype/steel_pool_mcp/` code was removed on 2026-12-15.
+The production pool lives in `kali/steel_pool/`.
 Supersedes the ownership, progress-token, outlier-release, and crawler sections of
 `docs/design/steel-pool-mcp-requirements.md`.
 
@@ -356,8 +358,9 @@ Before production:
 6. Run the full `steel_crawl` engine through the channel.
 7. Keep the guard and the single-endpoint mode as rollback.
 
-The prototype code and the scenario runner are in `prototype/steel_pool_mcp/`.
-The runner writes evidence to `prototype/steel_pool_mcp/logs/`.
+The prototype code and the scenario runner lived in `prototype/steel_pool_mcp/`.
+They were removed on 2026-12-15 when the production pool replaced them.
+The runner wrote evidence to `prototype/steel_pool_mcp/logs/`.
 
 ## 9. CDP proxy diagnosis and corrected executor
 
@@ -598,5 +601,6 @@ Compatibility:
 The `steel_crawl` sidecar uses the API endpoint with a single
 `Host: localhost` header.
 The Python `websockets` library duplicates the Host header.
-The raw probe in `prototype/steel_pool_mcp/cdp_api_probe.py` works.
+The raw probe in `prototype/steel_pool_mcp/cdp_api_probe.py` worked.
+It was removed on 2026-12-15 with the prototype code.
 The crawler needs the same single-Host client or a custom transport.

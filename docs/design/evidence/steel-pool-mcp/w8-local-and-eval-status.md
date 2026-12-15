@@ -2,6 +2,10 @@
 
 Date: 2026-11-05.
 Scope: #359 W8 and W9.
+Status: historical pre-convergence record.
+Superseded by `docs/design/steel-crawl-pool-convergence.md` and
+`docs/design/evidence/steel-pool-mcp/convergence-e2e-2026-11-07.md`.
+The referenced `prototype/steel_pool_mcp/` probes were removed on 2026-12-15.
 
 ## Local gate
 
