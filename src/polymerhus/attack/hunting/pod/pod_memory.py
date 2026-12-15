@@ -58,6 +58,7 @@ import yaml
 
 from polymerhus.app.atomic_write import write_text_atomic
 from polymerhus.app.data_root import project_dir
+from polymerhus.app.memory.store import project_lock
 from polymerhus.attack.hunting.spec_contract import (  # noqa: F401 - public re-export
     spec_identifier,
 )
@@ -489,7 +490,6 @@ class PodMemoryStore:
         serving (O3)."""
         if kind not in POD_NOTE_KINDS:
             raise ValueError(f"unknown pod note kind {kind!r}; known: {POD_NOTE_KINDS}")
-        records = self._read_notes_records()
         stored = {
             "key": note_key(spec_id, order, note_name),
             "spec_id": spec_id,
@@ -504,8 +504,12 @@ class PodMemoryStore:
             "evidence": evidence,
             "provenance": provenance or {},
         }
-        records.append(stored)
-        self._write_notes_records(records)
+        # Serialise the read-modify-write under the notes file's lock key so
+        # concurrent writers never lose each other's record.
+        with project_lock(str(self._notes_file())):
+            records = self._read_notes_records()
+            records.append(stored)
+            self._write_notes_records(records)
         return stored["key"]
 
     # -- read ----------------------------------------------------------------
