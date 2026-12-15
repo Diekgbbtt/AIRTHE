@@ -118,4 +118,3 @@ The proto-host cache-poisoning chain should gain one exclusion sentence in a lat
 The HTTP/2 shape double appearance as aspect at header-injection.md:41 and as smuggling delta at header-injection.md:125 should gain one clarifying sentence naming replay as parameter and frame-split reassembly as step.
 The consumer-feature grouping should keep its non-co-variance sentence at header-injection.md:177 because consumer is a role over entity pairs rather than a literal methodology entity type.
 Final verdict is PASS.
-
